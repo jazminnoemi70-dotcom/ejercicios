@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Práctica JS (1–10)</title>
+
+<style>
+body{font-family:Arial;background:#f0f0f0;text-align:center}
+section{background:#fff;margin:20px auto;padding:15px;width:90%;max-width:700px;border-radius:10px}
+
+/* 1 */
+#caja{width:200px;height:120px;background:green;margin:10px auto;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;transition:.5s}
+
+/* 2 */
+#pantalla{width:220px;height:40px;font-size:18px;text-align:right}
+.calculadora button{margin:3px;padding:8px 12px}
+
+/* 3 */
+#imgHover{width:250px;border-radius:10px;transition:.5s}
+
+/* 6 */
+li{margin:5px}
+
+/* 7 */
+#menu{display:none;list-style:none;padding:0}
+#menu li{background:#ddd;margin:5px;padding:5px;border-radius:5px}
+
+/* 8 */
+.carrusel{width:300px;margin:auto;overflow:hidden}
+.imagenes{display:flex;transition:.5s}
+.imagenes img{width:300px;height:180px;object-fit:cover;flex-shrink:0}
+
+/* 4 reloj simple */
+#reloj{font-size:22px}
+</style>
+</head>
+
+<body>
+
+<h1>Ejercicios JavaScript</h1>
+
+<!-- 1 -->
+<section>
+<h3>1. Cambio de estilo</h3>
+<div id="caja">Cámara Operativa</div>
+<button onclick="cambiarColor()">Cambiar estado</button>
+</section>
+
+<!-- 2 -->
+<section>
+<h3>2. Calculadora</h3>
+<div class="calculadora">
+<input id="pantalla"><br>
+<button onclick="agregar('7')">7</button>
+<button onclick="agregar('8')">8</button>
+<button onclick="agregar('9')">9</button>
+<button onclick="agregar('/')">/</button><br>
+<button onclick="agregar('4')">4</button>
+<button onclick="agregar('5')">5</button>
+<button onclick="agregar('6')">6</button>
+<button onclick="agregar('*')">*</button><br>
+<button onclick="agregar('1')">1</button>
+<button onclick="agregar('2')">2</button>
+<button onclick="agregar('3')">3</button>
+<button onclick="agregar('-')">-</button><br>
+<button onclick="agregar('0')">0</button>
+<button onclick="calcular()">=</button>
+<button onclick="borrar()">C</button>
+<button onclick="agregar('+')">+</button>
+</div>
+</section>
+
+<!-- 3 -->
+<section>
+<h3>3. Cambio de imagen</h3>
+<img id="imgHover" src="Imagenes/img1.jpg"
+onmouseover="cambiarImg()"
+onmouseout="volverImg()">
+</section>
+
+<!-- 4 -->
+<section>
+<h3>4. Reloj</h3>
+<div id="reloj"></div>
+</section>
+
+<!-- 5 -->
+<section>
+<h3>5. Validación</h3>
+<form onsubmit="return validar()">
+<input id="nombre" placeholder="Nombre"><br>
+<input id="correo" placeholder="Correo"><br>
+<input id="pass" placeholder="Contraseña"><br>
+<button>Enviar</button>
+</form>
+</section>
+
+<!-- 6 -->
+<section>
+<h3>6. Lista de tareas</h3>
+<input id="tarea">
+<button onclick="agregarTarea()">Agregar</button>
+<ul id="lista"></ul>
+</section>
+
+<!-- 7 -->
+<section>
+<h3>7. Menú</h3>
+<button onclick="toggleMenu()">Mostrar menú</button>
+<ul id="menu">
+<li>Inicio</li>
+<li>Servicios</li>
+</ul>
+</section>
+
+<!-- 8 -->
+<section>
+<h3>8. Carrusel</h3>
+<div class="carrusel">
+<div class="imagenes" id="contenedor">
+<img src="Imagenes/img1.jpg">
+<img src="Imagenes/img2.jpg">
+<img src="Imagenes/img3.jpg">
+</div>
+</div>
+<button onclick="mover(-1)">❮</button>
+<button onclick="mover(1)">❯</button>
+</section>
+
+<!-- 9 -->
+<section>
+<h3>9. Temporizador</h3>
+<div id="tiempo"></div>
+</section>
+
+<!-- 10 -->
+<section>
+<h3>10. Pregunta</h3>
+<p>¿2+2?</p>
+<button onclick="respuesta(4)">4</button>
+<button onclick="respuesta(5)">5</button>
+<p id="res"></p>
+</section>
+
+<script>
+
+/* 1 */
+function cambiarColor(){
+let c=document.getElementById("caja");
+if(c.innerHTML=="Mantenimiento"){
+c.style.background="green";
+c.innerHTML="Cámara Operativa";
+}else{
+c.style.background="red";
+c.innerHTML="Mantenimiento";
+}
+}
+
+/* 2 */
+function agregar(v){pantalla.value+=v;}
+function calcular(){try{pantalla.value=eval(pantalla.value);}catch{pantalla.value="Error";}}
+function borrar(){pantalla.value="";}
+
+/* 3 */
+function cambiarImg(){imgHover.src="Imagenes/img2.jpg";}
+function volverImg(){imgHover.src="Imagenes/img1.jpg";}
+
+/* 4 */
+setInterval(()=>{reloj.innerHTML=new Date().toLocaleTimeString()},1000);
+
+/* 5 */
+function validar(){
+if(nombre.value==""||correo.value==""||pass.value==""){
+alert("Campos obligatorios");return false;}
+}
+
+/* 6 */
+function agregarTarea(){
+let li=document.createElement("li");
+li.innerHTML=tarea.value+" <button onclick='this.parentNode.remove()'>X</button>";
+lista.appendChild(li);
+}
+
+/* 7 */
+function toggleMenu(){
+menu.style.display=(menu.style.display=="block")?"none":"block";
+}
+
+/* 8 */
+let i=0;
+function mover(d){
+let imgs=document.getElementById("contenedor");
+let total=imgs.children.length;
+i+=d;
+if(i<0)i=total-1;
+if(i>=total)i=0;
+imgs.style.transform=`translateX(${-i*300}px)`;
+}
+setInterval(()=>mover(1),3000);
+
+/* 9 */
+let t=10;
+let cont=setInterval(()=>{
+tiempo.innerHTML=t;
+t--;
+if(t<0){clearInterval(cont);tiempo.innerHTML="Fin";}
+},1000);
+
+/* 10 */
+function respuesta(v){
+res.innerHTML=(v==4)?"Correcto":"Incorrecto";
+}
+
+</script>
+
+</body>
+</html>
